@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Subscription - AI Planner{% endblock %}
+
+{% block content %}
+    <section class="text-center">
+        <h2>Choose Your Plan</h2>
+        <p>Your current plan is: <strong>{{ user.subscription.name }}</strong></p>
+    </section>
+
+    <div class="grid">
+        <article>
+            <header>
+                <h3>Free</h3>
+            </header>
+            <ul>
+                <li>1 Learning Plan per month</li>
+                <li>Basic support</li>
+            </ul>
+            <footer>
+                {% if user.subscription.name == 'Free' %}
+                    <a href="#" role="button" class="secondary" disabled>Current Plan</a>
+                {% else %}
+                    <p>You are on a higher plan.</p>
+                {% endif %}
+            </footer>
+        </article>
+
+        <article>
+            <header>
+                <h3>Pro</h3>
+            </header>
+            <ul>
+                <li>Unlimited Learning Plans</li>
+                <li>Priority support</li>
+                <li>Access to advanced features</li>
+            </ul>
+            <footer>
+                {% if user.subscription.name == 'Free' %}
+                    <form action="{% url 'upgrade_subscription' %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit">Upgrade to Pro</button>
+                    </form>
+                {% elif user.subscription.name == 'Pro' %}
+                    <a href="#" role="button" class="secondary" disabled>Current Plan</a>
+                {% endif %}
+            </footer>
+        </article>
+    </div>
+{% endblock %}

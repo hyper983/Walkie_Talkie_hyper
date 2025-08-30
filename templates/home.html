@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Your Dashboard - AI Planner{% endblock %}
+
+{% block content %}
+    <header>
+        <h2>Welcome, {{ user.username }}!</h2>
+        <p>Your current plan: <strong>{{ user.subscription.name }}</strong>. <a href="{% url 'subscription' %}">Upgrade to Pro</a></p>
+    </header>
+
+    {% if can_create_plan %}
+        <article>
+            <h3>Create a New Learning Plan</h3>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Generate Plan</button>
+            </form>
+        </article>
+    {% else %}
+        <article>
+            <h3>Create a New Learning Plan</h3>
+            <p>You have reached the maximum number of learning plans for the Free tier.</p>
+            <p><a href="{% url 'subscription' %}" role="button">Upgrade to Pro to create unlimited plans.</a></p>
+        </article>
+    {% endif %}
+
+    <section>
+        <h3>Your Learning Plans</h3>
+        {% if plans %}
+            {% for plan in plans %}
+                <article class="plan">
+                    <header>
+                        <strong>{{ plan.title }}</strong>
+                    </header>
+                    <p>{{ plan.description }}</p>
+
+                    <h5>Learning Resources</h5>
+                    <ul>
+                        {% for resource in plan.resources.all %}
+                            <li><a href="{{ resource.url }}" target="_blank">{{ resource.title }}</a> ({{ resource.resource_type }})</li>
+                        {% empty %}
+                            <li>No resources have been generated for this plan.</li>
+                        {% endfor %}
+                    </ul>
+
+                    <h5>Exercises</h5>
+                    <ul>
+                        {% for exercise in plan.exercises.all %}
+                            <li>{{ exercise.question }}</li>
+                        {% empty %}
+                            <li>No exercises have been generated for this plan.</li>
+                        {% endfor %}
+                    </ul>
+                </article>
+            {% endfor %}
+        {% else %}
+            <p>You don't have any learning plans yet. Create one above to get started!</p>
+        {% endif %}
+    </section>
+{% endblock %}

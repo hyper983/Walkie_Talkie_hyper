@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - AI Planner{% endblock %}
+
+{% block content %}
+    <header style="text-align: center; margin-bottom: 3rem;">
+        <h1>Welcome to AI Planner</h1>
+        <p>The smartest way to build your personalized learning journey.</p>
+        <a href="{% url 'register' %}" role="button">Get Started for Free</a>
+    </header>
+
+    <section>
+        <h2 style="text-align: center;">How it works</h2>
+        <div class="grid">
+            <article>
+                <h3>1. Define Your Goal</h3>
+                <p>Tell our AI what you want to learn, how many weeks you have, and how many hours you can study per week.</p>
+            </article>
+            <article>
+                <h3>2. Get a Custom Plan</h3>
+                <p>Receive a detailed, week-by-week plan complete with topics, high-quality learning resources, and practical exercises.</p>
+            </article>
+            <article>
+                <h3>3. Start Learning</h3>
+                <p>Follow your tailored plan, track your progress, and achieve your learning objectives efficiently.</p>
+            </article>
+        </div>
+    </section>
+{% endblock %}
